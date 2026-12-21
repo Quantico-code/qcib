@@ -5,8 +5,10 @@ with no account.
 
 ## Configuring
 
-```bash
-qcib configure --submit-endpoint https://<leaderboard-backend>/api/submissions
+Add the submission endpoint to `~/.qcib/config.yaml`:
+
+```yaml
+submit_endpoint: https://<leaderboard-backend>/api/submissions
 ```
 
 Then either `qcib run --submit` or `qcib submit <session-id>`.
