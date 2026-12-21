@@ -60,11 +60,13 @@ class HTTPChatAdapter:
         self._model = ""
         self._endpoint = ""
         self._api_key: str | None = None
+        self._assignment_timeout: int = 1800
 
     def initialise_session(self, context: dict[str, Any]) -> None:
         self._model = str(context.get("model") or "")
         self._endpoint = str(context.get("endpoint") or "")
         self._api_key = context.get("api_key")
+        self._assignment_timeout = int(context.get("assignment_timeout") or 1800)
         if not self._endpoint:
             raise ValueError("http-chat requires an endpoint in the configuration.")
 
@@ -93,7 +95,7 @@ class HTTPChatAdapter:
                     "stream": False,
                 },
                 headers=headers,
-                timeout=600,
+                timeout=max(1.0, min(600.0, float(assignment.get("assignment_timeout") or self._assignment_timeout))),
             )
             response.raise_for_status()
             content = response.json()["choices"][0]["message"]["content"]

@@ -2,6 +2,34 @@
 
 All notable changes to QCIB are documented here.
 
+## [0.1.1] — pilot preview
+
+### Fixed
+
+- `qcib run` and `qcib resume` no longer crash at the end of a session with a
+  `NameError`. The CLI now imports the terminal report function and passes the
+  console to it.
+- `qcib results <session-id>` no longer crashes with a `NameError`, and
+  `qcib report <session-id>` no longer crashes with a `TypeError` after writing
+  its JSON and HTML files.
+- The session banner is printed once, not twice.
+- HTML reports now show the number of completed assignments instead of the
+  status word (`complete`/`partial`).
+- `find_session()` resolves sessions against the current sessions root.
+
+### Changed
+
+- The 30-minute assignment limit is now enforced for the standardised Track A
+  adapters: `openai-agent` stops when the limit is reached (each request also
+  uses the remaining time), and `http-chat` caps its single request at the
+  limit. Track B `cli-agent` already enforced it.
+- Reports now record the harness version and a configuration snapshot
+  (context, repetitions, timeouts, memory and CPU limits), and the HTML report
+  shows the harness version and repetition count.
+- Added CLI smoke tests that run without Docker so the run/results/report
+  commands are covered in every environment.
+- Package version bumped to 0.1.1.
+
 ## [0.1.0] — pilot preview
 
 ### Added

@@ -50,11 +50,20 @@ def build_report(session: SessionState) -> dict[str, Any]:
         "scoring_version": session.scoring_version,
         "task_suite_version": session.task_suite_version,
         "harness": session.harness,
+        "harness_version": session.harness_version,
         "track": session.track,
         "model": session.model or "(harness default)",
         "endpoint": session.endpoint,
         "context": session.context,
         "repetitions": session.repetitions,
+        "configuration": {
+            "context": session.context,
+            "repetitions": session.repetitions,
+            "exec_timeout": session.exec_timeout,
+            "assignment_timeout": session.assignment_timeout,
+            "memory_limit": session.memory_limit,
+            "cpu_limit": session.cpu_limit,
+        },
         "status": "complete" if completed == len(session.assignments) and completed else "partial",
         "overall": overall,
         "categories": [
@@ -103,7 +112,8 @@ def write_json(session: SessionState, directory: Path) -> Path:
 def print_terminal_report(session: SessionState, console) -> None:
     report = build_report(session)
     console.print(f"[bold]QCIB report — {session.session_id}[/bold]")
-    console.print(f"Model: {report['model']}   Harness: {session.harness} (track {session.track.upper()})")
+    harness_label = f"{session.harness} v{session.harness_version}" if session.harness_version else session.harness
+    console.print(f"Model: {report['model']}   Harness: {harness_label} (track {session.track.upper()})")
     console.print(f"Suite: {session.task_suite_version}   Context: {session.context}")
     overall = report["overall"]
     console.print(f"\nOverall score: [bold cyan]{overall if overall is not None else '—'}[/bold cyan] / 100")
@@ -143,7 +153,7 @@ code{{font-family:ui-monospace,Menlo,monospace;font-size:.85em}}
 footer{{margin-top:40px;color:rgba(238,242,255,.45);font-size:.78rem}}
 </style></head><body><main>
 <h1>QCIB report — {session_id}</h1>
-<p>{model} · harness {harness} (track {track}) · suite {suite} · context {context}</p>
+<p>{model} · harness {harness} v{harness_version} (track {track}) · suite {suite} · context {context} · repetitions {repetitions}</p>
 <div class="grid">
   <div class="cell"><b>{overall}</b><span>Overall score / 100</span></div>
   <div class="cell"><b>{completed}/{total}</b><span>Assignments completed</span></div>
@@ -180,15 +190,18 @@ def write_html(session: SessionState, directory: Path) -> Path:
             f"<td>{assignment['overall'] if assignment['overall'] is not None else '—'}</td></tr>"
         )
     status_note = "Mock self-test session — plumbing check, not a model evaluation." if report["is_mock_session"] else ""
+    completed_count = sum(1 for a in report["assignments"] if a["status"] == "completed")
     text = _HTML_TEMPLATE.format(
         session_id=html_module.escape(session.session_id),
         model=html_module.escape(report["model"]),
         harness=html_module.escape(session.harness),
+        harness_version=html_module.escape(session.harness_version),
         track=html_module.escape(session.track.upper()),
         suite=html_module.escape(session.task_suite_version),
         context=html_module.escape(session.context),
+        repetitions=session.repetitions,
         overall=report["overall"] if report["overall"] is not None else "—",
-        completed=report["status"],
+        completed=completed_count,
         total=len(report["assignments"]),
         hidden_passed=report["hidden_tests"]["passed"],
         hidden_total=report["hidden_tests"]["total"],

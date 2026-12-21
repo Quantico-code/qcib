@@ -91,11 +91,12 @@ class SessionState(BaseModel):
         return f"QCIB-{secrets.token_hex(2).upper()}"
 
 
-def find_session(prefix: str, root: Path = SESSIONS_ROOT) -> SessionState:
+def find_session(prefix: str, root: Optional[Path] = None) -> SessionState:
     """Resolve a session by exact id or unique prefix."""
-    matches = [s for s in SessionState.list_sessions(root) if s.startswith(prefix)]
+    base = Path(root or SESSIONS_ROOT)
+    matches = [s for s in SessionState.list_sessions(base) if s.startswith(prefix)]
     if not matches:
         raise KeyError(f"No session matching '{prefix}'. Run `qcib results` to list sessions.")
     if len(matches) > 1:
         raise KeyError(f"'{prefix}' is ambiguous: {', '.join(matches)}")
-    return SessionState.load(matches[0], root)
+    return SessionState.load(matches[0], base)

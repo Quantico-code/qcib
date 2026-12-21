@@ -9,7 +9,7 @@ implementing features, debugging interacting defects and holding long-context
 requirements — with sandboxed execution, hidden evaluation tests and weighted
 multi-category scoring.
 
-> **Status: v0.1.0 pilot preview.** Three executable pilot assignments are
+> **Status: v0.1.1 pilot preview.** Three executable pilot assignments are
 > included. This is not yet a statistically mature benchmark; no leaderboard
 > results are published, and pilot scores must not be treated as definitive
 > rankings.
@@ -32,7 +32,7 @@ qcib harness list              # see the adapters
 qcib configure                 # write ~/.qcib/config.yaml (no secrets stored)
 qcib run                       # run the pilot suite with the configured harness
 qcib results                   # list sessions and scores
-qcib report <session-id> --html   # generate a self-contained HTML report
+qcib report <session-id>        # write JSON + self-contained HTML reports
 ```
 
 ## Harnesses

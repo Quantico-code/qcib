@@ -13,6 +13,7 @@ labelled implemented-but-not-live-verified until that happens.
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 from typing import Any, Callable, Optional
 
@@ -128,12 +129,14 @@ class OpenAIAgentAdapter:
         self._endpoint: str = ""
         self._api_key: Optional[str] = None
         self._timeout: int = 600
+        self._assignment_timeout: int = 1800
 
     def initialise_session(self, context: dict[str, Any]) -> None:
         self._model = str(context.get("model") or "")
         self._endpoint = str(context.get("endpoint") or "")
         self._api_key = context.get("api_key")
         self._timeout = int(context.get("exec_timeout") or 600)
+        self._assignment_timeout = int(context.get("assignment_timeout") or 1800)
         if not self._endpoint:
             raise ValueError("openai-agent requires an endpoint in the configuration.")
 
@@ -144,6 +147,8 @@ class OpenAIAgentAdapter:
         tool_executor: Callable[[ToolRequest], ToolResult],
     ) -> AssignmentRun:
         run = AssignmentRun(metadata={"adapter": self.capabilities.identifier})
+        assignment_timeout = int(assignment.get("assignment_timeout") or self._assignment_timeout)
+        deadline = time.monotonic() + assignment_timeout
         dossier = assignment.get("context_dossier") or ""
         system = SYSTEM_TEMPLATE.format(dossier=dossier)
         user = _ASSIGNMENT_TEMPLATE.format(
@@ -157,6 +162,10 @@ class OpenAIAgentAdapter:
         ]
 
         for _ in range(MAX_TOOL_ROUNDS):
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                run.metadata["error"] = f"assignment did not finish within the {assignment_timeout}s assignment limit"
+                return run
             payload = {"model": self._model, "messages": messages, "tools": TOOLS_SPEC, "stream": False}
             headers = {"Content-Type": "application/json"}
             if self._api_key:
@@ -166,7 +175,7 @@ class OpenAIAgentAdapter:
                     self._endpoint.rstrip("/") + "/chat/completions",
                     json=payload,
                     headers=headers,
-                    timeout=self._timeout,
+                    timeout=max(1.0, min(float(self._timeout), remaining)),
                 )
                 response.raise_for_status()
             except Exception as error:  # transport failures surface honestly

@@ -1,6 +1,6 @@
 """QCIB — Quanti Code Intelligence Benchmark."""
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 #: Version of the scoring rules. Reports record this so results can be
 #: recalculated when the rules change without losing the raw evidence.

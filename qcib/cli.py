@@ -20,6 +20,7 @@ from .config import (
     save_config,
 )
 from .progress import RunProgress
+from .reporting import print_comparison, print_terminal_report, write_html, write_json
 from .runner import BenchmarkRunner
 from .sandbox import docker_available
 from .scoring.weights import CATEGORY_WEIGHTS, CATEGORY_DESCRIPTIONS
@@ -181,7 +182,7 @@ def _execute(session: SessionState) -> None:
         session = runner.run(session, progress)
     finally:
         progress.stop()
-    print_terminal_report(session)
+    print_terminal_report(session, console)
 
 
 @app.command()
@@ -215,7 +216,6 @@ def run(
     if limit:
         session.assignments = session.assignments[:limit]
         session.save()
-    print_banner_and_go(session)
     _execute(session)
     if submit:
         _maybe_submit(session)
@@ -242,11 +242,6 @@ def _maybe_submit(session: SessionState) -> None:
         console.print("[dim]No submit endpoint configured — results stay local.[/dim]")
         return
     confirm_and_submit(session, session.submit_endpoint, console)
-
-
-def print_banner_and_go(session: SessionState) -> None:
-    RunProgress(session, console).header()  # render once for the record
-    console.print(RunProgress(session).header())
 
 
 # ── results / report ────────────────────────────────────────────────
@@ -280,7 +275,7 @@ def results(
 
         console.print_json(json_module.dumps(build_report(found)))
     else:
-        print_terminal_report(found)
+        print_terminal_report(found, console)
 
 
 @app.command()
@@ -289,8 +284,6 @@ def report(
     out: Optional[Path] = typer.Option(None, "--out", help="Directory for generated reports."),
 ) -> None:
     """Generate HTML/JSON reports, or compare two sessions."""
-    from .reporting import print_comparison, print_terminal_report, write_html, write_json
-
     resolved = []
     for prefix in sessions:
         try:
@@ -303,7 +296,7 @@ def report(
         directory = Path(out) if out else found.reports_dir()
         json_path = write_json(found, directory)
         html_path = write_html(found, directory)
-        print_terminal_report(found)
+        print_terminal_report(found, console)
         console.print(f"\nJSON report:  [bold]{json_path}[/bold]")
         console.print(f"HTML report:  [bold]{html_path}[/bold]")
         if found.harness == "mock":

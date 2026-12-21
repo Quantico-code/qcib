@@ -136,6 +136,8 @@ class BenchmarkRunner:
             memory=session.memory_limit, cpus=session.cpu_limit, timeout=session.exec_timeout
         )
         adapter = get_adapter(session.harness)
+        session.harness_version = getattr(adapter.capabilities, "version", "") or ""
+        session.save()
         for state in session.assignments:
             if state.status == "completed":
                 continue  # resume support: completed work is never redone
@@ -212,6 +214,7 @@ class BenchmarkRunner:
             "api_key": self.config.api_key(),
             "cli_command": getattr(self.config, "cli_command", None),
             "exec_timeout": session.exec_timeout,
+            "assignment_timeout": session.assignment_timeout,
             "context": session.context,
         }
         adapter.initialise_session(context)
