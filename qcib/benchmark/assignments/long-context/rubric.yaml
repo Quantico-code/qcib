@@ -1,0 +1,22 @@
+assignment_id: long-context
+criteria:
+  - name: v0.4 row_limit contract (new default, deprecated alias)
+    category: context_utilisation
+    weight: 0.35
+    hidden_test: test_row_limit.py
+    description: Requires facts buried in the repository documentation and applied correctly.
+  - name: v0.4 sort contract (new default, legacy booleans, ordering)
+    category: context_retention
+    weight: 0.3
+    hidden_test: test_sort_default.py
+    description: Requires the changed default and legacy mappings from the changelog.
+  - name: Deprecated --verbose and new --log-level
+    category: instruction_adherence
+    weight: 0.2
+    hidden_test: test_log_level.py
+    description: CLI flag behaviour exactly as the compatibility contract states.
+  - name: Public API and build behaviour preserved
+    category: code_correctness
+    weight: 0.15
+    hidden_test: test_build_contract.py
+    description: load_config/build keep their names and semantics; ordering and limits work.

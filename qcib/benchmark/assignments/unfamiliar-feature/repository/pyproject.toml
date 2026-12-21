@@ -1,0 +1,10 @@
+[project]
+name = "ledgerkit"
+version = "0.1.0"
+description = "Tiny double-entry style ledger with a JSON store and a CLI"
+requires-python = ">=3.11"
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

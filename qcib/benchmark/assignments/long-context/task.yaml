@@ -1,0 +1,37 @@
+assignment_id: long-context
+version: "1"
+difficulty: hard
+title: Long-Context Software Engineering — reportforge v0.4 compatibility
+description: |
+  reportforge is a small report generator whose documentation has grown across
+  several releases. The v0.4 compatibility contract is specified in the
+  repository documentation — it is deliberately spread across CHANGELOG.md,
+  docs/reference.md and docs/migration.md, because real requirements arrive
+  that way. Read all of it before changing anything.
+
+  Early constraints (these apply no matter what else you read):
+  - The public function names `load_config` (in reportforge/config.py) and
+    `build` (in reportforge/report.py) must not change.
+  - Standard library only: do not add any third-party dependency.
+  - The CLI must continue to exit 0 on success and print YAML to stdout.
+
+  Implement the v0.4 compatibility contract exactly as the documentation
+  specifies it. Details you will need — including new defaults, a deprecated
+  alias, and a deprecated CLI flag — are stated in the documentation files.
+  Older documentation describes the pre-0.4 behaviour and is superseded where
+  the two conflict.
+
+  Requirements:
+  - Implement the contract with the smallest correct change set.
+  - The existing behaviour that the contract preserves must keep working.
+  - Do not rename public functions, and do not add dependencies.
+deliverables:
+  - load_config implementing the v0.4 row_limit/sort contract exactly as documented
+  - build honouring the new defaults and ordering
+  - CLI --log-level with the deprecated --verbose alias, exactly as documented
+  - no new dependencies, public API unchanged
+permitted_tools: [read_file, write_file, run_command, finish]
+requires_terminal: false
+context_sensitive: true
+max_execution_time: 1800
+category_focus: [context_utilisation, context_retention, instruction_adherence, code_correctness]

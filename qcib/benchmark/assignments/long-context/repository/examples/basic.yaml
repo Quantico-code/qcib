@@ -1,0 +1,4 @@
+# Legacy configuration example (pre-0.4 format)
+# Uses the old key name and old default behaviours.
+max_rows: 25
+sort: true

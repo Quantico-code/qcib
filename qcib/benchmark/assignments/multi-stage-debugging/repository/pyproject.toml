@@ -1,0 +1,10 @@
+[project]
+name = "queueproc"
+version = "0.2.1"
+description = "Small task-queue processor with retries and persistence"
+requires-python = ">=3.11"
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

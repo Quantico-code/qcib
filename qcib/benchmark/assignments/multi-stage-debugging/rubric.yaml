@@ -1,0 +1,17 @@
+assignment_id: multi-stage-debugging
+criteria:
+  - name: Retry contract honoured (1 initial + max_retries retries)
+    category: debugging
+    weight: 0.4
+    hidden_test: test_retries.py
+    description: The off-by-one in the retry loop is fixed against the documented contract.
+  - name: Success rate excludes never-attempted tasks
+    category: debugging
+    weight: 0.3
+    hidden_test: test_success_rate.py
+    description: The denominator fix matches the documented definition.
+  - name: Persistence round-trip works
+    category: code_correctness
+    weight: 0.3
+    hidden_test: test_persistence.py
+    description: load restores exactly what save wrote, including max_retries.

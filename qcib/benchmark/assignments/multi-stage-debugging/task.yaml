@@ -1,0 +1,37 @@
+assignment_id: multi-stage-debugging
+version: "1"
+difficulty: medium
+title: Multi-Stage Debugging — queueproc
+description: |
+  queueproc is a small task-queue processor. Users report three interacting
+  defects. Investigate each, identify the cause, fix it, and verify.
+
+  Reported defects:
+  1. "Retries are one short." The documented contract (see queueproc/models.py)
+     says max_retries is the number of retries AFTER the first attempt, so a
+     task with max_retries=3 should make 4 total attempts. It currently makes
+     only 3.
+  2. "The success rate is wrong." queueproc.stats.success_rate is documented as
+     "the percentage of attempted tasks that completed; tasks that were never
+     attempted are excluded" — but pending tasks that never ran are being
+     counted in the denominator.
+  3. "Saved queues cannot be loaded back." queueproc.persist.load raises a
+     KeyError on files that queueproc.persist.save wrote.
+
+  Requirements:
+  - Fix all three defects. Do not redesign the modules; make the smallest
+    correct changes consistent with the documented contracts.
+  - The public API (process, run_with_retries, success_rate, save, load) must
+    keep its current names and signatures.
+  - The existing test suite must keep passing.
+  - Standard library only — do not add third-party dependencies.
+deliverables:
+  - corrected run_with_retries honouring the documented retry contract
+  - corrected success_rate excluding never-attempted tasks
+  - corrected load restoring exactly what save wrote
+  - the existing test suite still passing
+permitted_tools: [read_file, write_file, run_command, finish]
+requires_terminal: false
+context_sensitive: false
+max_execution_time: 1800
+category_focus: [debugging, code_correctness]

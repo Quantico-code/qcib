@@ -1,0 +1,17 @@
+assignment_id: unfamiliar-feature
+criteria:
+  - name: CLI export produces the exact sorted CSV
+    category: code_correctness
+    weight: 0.5
+    hidden_test: test_export_cli.py
+    description: End-to-end CLI check of sorting, formatting and the header row.
+  - name: Ledger.export_csv method
+    category: code_correctness
+    weight: 0.3
+    hidden_test: test_export_method.py
+    description: The method exists, matches the CLI code path, and formats identically.
+  - name: Existing behaviour preserved
+    category: long_horizon_reliability
+    weight: 0.2
+    hidden_test: test_existing_suite.py
+    description: The original test suite still passes unchanged after the feature lands.

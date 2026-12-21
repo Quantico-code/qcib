@@ -1,0 +1,17 @@
+# QCIB documentation
+
+- [Installation](installation.md)
+- [First benchmark run](first-run.md)
+- [Harness configuration](harnesses.md)
+- [Cloud model integration](cloud-models.md)
+- [Local model integration](local-models.md)
+- [Custom adapter development](adapters.md)
+- [Assignment format](assignment-format.md)
+- [Scoring methodology](scoring.md)
+- [Context scaling](context-scaling.md)
+- [Result interpretation](results.md)
+- [Report export](reports.md)
+- [Result submission](submission.md)
+- [Security and sandboxing](security.md)
+- [Troubleshooting](troubleshooting.md)
+- [Contributing new assignments](contributing-assignments.md)

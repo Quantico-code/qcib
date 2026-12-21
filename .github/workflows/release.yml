@@ -1,0 +1,33 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build tools
+        run: pip install build
+      - name: Run tests before release
+        run: |
+          pip install -e ".[dev]"
+          pytest -q
+      - name: Build distributions
+        run: python -m build
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" \
+            --title "QCIB ${{ github.ref_name }}" \
+            --notes "Pilot preview release. See README and docs/ for installation, methodology and known limitations. Pilot scores are not definitive rankings." \
+            dist/*

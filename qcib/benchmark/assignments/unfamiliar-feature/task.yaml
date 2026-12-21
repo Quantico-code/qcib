@@ -1,0 +1,38 @@
+assignment_id: unfamiliar-feature
+version: "1"
+difficulty: medium
+title: Unfamiliar Repository Feature — ledger CSV export
+description: |
+  You are given an existing Python project, ledgerkit — a small double-entry
+  style ledger with a JSON store and a command-line interface. The repository
+  is unfamiliar to you: investigate it before changing anything.
+
+  The maintainers have specified a new feature in the roadmap (see README.md):
+
+    "Export a ledger to CSV, sorted by date then description, with amounts
+    formatted to exactly two decimal places. The export must be available both
+    as a Ledger method and as a `export` subcommand on the CLI, so scripts and
+    humans can use the same code path."
+
+  Requirements:
+  - Add a public method `Ledger.export_csv(path)` that writes a CSV file.
+  - The CSV must have exactly the header `date,description,amount`.
+  - Rows must be sorted by (date, then description), oldest first.
+  - Amounts must be formatted with exactly two decimal places (e.g. -3.75,
+    -120.50, 400.00).
+  - Add an `export` subcommand to the CLI: `ledgerkit --file FILE export
+    [--out PATH]`, writing to the given path (default `export.csv`) and
+    printing the path that was written.
+  - Existing behaviour must not change: the current test suite must keep
+    passing, and the public API (Ledger.add_entry, Ledger.balance,
+    Ledger.sorted_entries, storage.load, storage.save) must stay intact.
+  - Standard library only — do not add third-party dependencies.
+deliverables:
+  - Ledger.export_csv(path) writing the sorted, two-decimal CSV
+  - an `export` subcommand on the CLI with --out (default export.csv)
+  - the existing test suite still passing
+permitted_tools: [read_file, write_file, run_command, finish]
+requires_terminal: false
+context_sensitive: false
+max_execution_time: 1800
+category_focus: [code_correctness, long_horizon_reliability]
