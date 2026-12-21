@@ -269,7 +269,7 @@ class BenchmarkRunner:
             code, output, timed_out = run_command(
                 workspace,
                 hidden_dir,
-                f"python -m pytest /tests-hidden/{test_file} -q --tb=no",
+                f"python -m pytest /tests-hidden/{test_file} -q --tb=no -p no:cacheprovider",
                 eval_limits,
             )
             passed = failed = errors = 0

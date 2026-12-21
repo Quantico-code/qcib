@@ -12,15 +12,14 @@ from .report import build
 
 
 def main(argv: list[str] | None = None) -> int:
+    raw = argv if argv is not None else sys.argv[1:]
     parser = argparse.ArgumentParser(prog="reportforge", description="Small report generator")
     parser.add_argument("--config", required=True, help="Path to a YAML configuration file")
     parser.add_argument("--log-level", choices=["debug", "info", "warning"], default="info")
     parser.add_argument("--verbose", action="store_true", help="Deprecated: use --log-level")
-    args = parser.parse_args(argv)
+    args = parser.parse_args(raw)
 
-    if args.verbose and "--log-level" in (argv or []) or (
-        args.verbose and any(a.startswith("--log-level") for a in (argv or []))
-    ):
+    if args.verbose and any(flag == "--log-level" or flag.startswith("--log-level=") for flag in raw):
         parser.error("--verbose and --log-level are mutually exclusive")
     if args.verbose:
         print("warning: --verbose is deprecated; use --log-level instead", file=sys.stderr)
