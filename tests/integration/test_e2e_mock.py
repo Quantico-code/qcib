@@ -44,7 +44,15 @@ def test_full_pilot_run_with_mock_harness(tmp_path, monkeypatch):
 
     # Every assignment scored 100 with the reference solution applied.
     for assignment in session.assignments:
-        assert assignment.result["overall"] == 100.0, assignment.assignment_id
+        evidence = [
+            (e["hidden_test"], e["score"], e["raw"], (e.get("output_tail") or "")[-600:])
+            for e in (assignment.result.get("evidence") or [])
+        ]
+        assert assignment.result["overall"] == 100.0, (
+            f"{assignment.assignment_id}: {assignment.error}\n"
+            f"evidence: {evidence}\n"
+            f"result: {assignment.result}\n"
+        )
 
     report = build_report(session)
     assert report["overall"] == 100.0

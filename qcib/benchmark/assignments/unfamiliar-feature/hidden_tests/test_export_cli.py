@@ -2,6 +2,7 @@ import json
 import os
 import subprocess
 import sys
+from pathlib import Path
 
 LEDGER = [
     {"date": "2026-02-10", "description": "hardware", "amount": -120.5},
@@ -41,8 +42,11 @@ def test_export_creates_sorted_csv(tmp_path):
 def test_export_default_output_path(tmp_path):
     # The default --out is `export.csv`, relative to the CLI's working directory.
     fixture = _write_ledger(tmp_path)
-    result = _run_cli(["--file", str(fixture), "export"], cwd=str(tmp_path))
+    workspace = os.getcwd()
+    result = _run_cli(["--file", str(fixture), "export"], cwd=workspace)
     assert result.returncode == 0, result.stderr
-    exported = tmp_path / "export.csv"
+    exported = Path(workspace) / "export.csv"
     assert exported.exists(), "export should write ./export.csv by default"
     assert exported.read_text(encoding="utf-8").startswith("date,description,amount\n")
+    exported.unlink()  # keep the workspace clean for later hidden tests
+
