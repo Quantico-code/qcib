@@ -61,6 +61,7 @@ def score_assignment(
             "score": score,
             "detail": detail,
             "raw": raw,
+            "output_tail": (result.get("output_tail") or "")[-800:] if result else "",
         })
         bucket = categories.setdefault(
             criterion.category,
