@@ -27,7 +27,7 @@ def build_report(session: SessionState) -> dict[str, Any]:
         name: round(sum(values) / len(values), 1)
         for name, values in sorted(category_scores.items())
     }
-    weights = attempts[0]["result"]["weights"] if attempts else {}
+    weights = attempts[0].result.get("weights", {}) if attempts else {}
     overall = round(
         sum(weights.get(name, 0) * score for name, score in averaged.items())
         / max(1, sum(weights.get(name, 0) for name in averaged)),
@@ -35,11 +35,6 @@ def build_report(session: SessionState) -> dict[str, Any]:
     ) if attempts and averaged else None
 
     completed = sum(1 for a in session.assignments if a.status == "completed")
-    hidden_passed = sum(
-        t.get("passed", 0)
-        for a in attempts
-        for t in [{}]
-    )  # placeholder replaced below
     hidden_test_total = 0
     hidden_test_passed = 0
     for attempt in attempts:

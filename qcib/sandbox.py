@@ -26,7 +26,7 @@ from pathlib import Path
 from typing import Optional
 
 SANDBOX_IMAGE = "python:3.12-slim"
-PREPARED_IMAGE = "qcib-runner:3.12"
+PREPARED_IMAGE = "qcib-runner:3.12-pytest-pyyaml"
 
 
 @dataclass
@@ -60,7 +60,7 @@ def ensure_image() -> bool:
         return True
     dockerfile = (
         f"FROM {SANDBOX_IMAGE}\n"
-        "RUN pip install --no-cache-dir pytest\n"
+        "RUN pip install --no-cache-dir pytest pyyaml\n"
     )
     result = subprocess.run(
         ["docker", "build", "-t", PREPARED_IMAGE, "-"],
