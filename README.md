@@ -1,7 +1,7 @@
 # QCIB — Quanti Code Intelligence Benchmark
 
 An independent, reproducible command-line benchmark for AI coding models, built by
-[Quanti AI](https://quanti-ai.pagevo.uk/benchmark/).
+[Quanti AI](https://quanti-ai.co.uk/benchmark/).
 
 QCIB evaluates how effectively AI models and coding agents perform **real software
 engineering work**: understanding unfamiliar repositories, planning changes,

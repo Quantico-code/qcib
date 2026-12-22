@@ -9,7 +9,7 @@ description = "Quanti Code Intelligence Benchmark — an independent, reproducib
 readme = "README.md"
 requires-python = ">=3.11"
 license = { file = "LICENSE" }
-authors = [{ name = "Quanti AI", email = "frontier@quanti-ai.pagevo.uk" }]
+authors = [{ name = "Quanti AI", email = "frontier@quanti-ai.co.uk" }]
 keywords = ["benchmark", "evaluation", "coding-models", "ai", "software-engineering", "moE"]
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -35,7 +35,7 @@ dev = ["pytest>=8.0"]
 qcib = "qcib.cli:app"
 
 [project.urls]
-Homepage = "https://quanti-ai.pagevo.uk/benchmark/"
+Homepage = "https://quanti-ai.co.uk/benchmark/"
 Repository = "https://github.com/Quantico-code/qcib"
 Issues = "https://github.com/Quantico-code/qcib/issues"
 
