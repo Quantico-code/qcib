@@ -15,3 +15,14 @@ criteria:
     weight: 0.2
     hidden_test: test_existing_suite.py
     description: The original test suite still passes unchanged after the feature lands.
+
+  - name: CLI layer stays thin; formatting owned by the ledger module
+    category: software_architecture
+    weight: 1.0
+    hidden_test: test_architecture.py
+    description: Integration fit — the export feature is delegated to the model, not duplicated in the CLI.
+  - name: Export wired into the standard CLI tree
+    category: agentic_autonomy
+    weight: 1.0
+    hidden_test: test_cli_integration.py
+    description: The subcommand is registered in the existing argparse structure.
