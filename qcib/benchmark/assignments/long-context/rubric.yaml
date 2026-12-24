@@ -20,3 +20,9 @@ criteria:
     weight: 0.15
     hidden_test: test_build_contract.py
     description: load_config/build keep their names and semantics; ordering and limits work.
+
+  - name: Contract applied in one place, exactly
+    category: reasoning_planning
+    weight: 1.0
+    hidden_test: test_reasoning_quality.py
+    description: Defaults live in the config layer, the result shape is exactly the contract, and deprecation is handled once at the CLI boundary.
