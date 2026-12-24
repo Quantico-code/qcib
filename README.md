@@ -1,3 +1,4 @@
+
 # QCIB — Quanti Code Intelligence Benchmark
 
 An independent, reproducible command-line benchmark for AI coding models, built by
@@ -10,7 +11,7 @@ requirements — with sandboxed execution, hidden evaluation tests and weighted
 multi-category scoring.
 
 > **Status: v0.1.1 pilot preview.** Three executable pilot assignments are
-> included. This is not yet a statistically mature benchmark; no leaderboard
+> included, and the pilot rubric covers all ten scoring categories (15 hidden test files, 39 tests). This is not yet a statistically mature benchmark; no leaderboard
 > results are published, and pilot scores must not be treated as definitive
 > rankings.
 
