@@ -15,3 +15,14 @@ criteria:
     weight: 0.3
     hidden_test: test_persistence.py
     description: load restores exactly what save wrote, including max_retries.
+
+  - name: Patch is clean, idiomatic Python
+    category: syntax_language
+    weight: 1.0
+    hidden_test: test_patch_quality.py
+    description: Every module compiles, no bare except handlers, no debugging artefacts.
+  - name: Fixes respect the existing data model and entry points
+    category: agentic_autonomy
+    weight: 1.0
+    hidden_test: test_fix_discipline.py
+    description: The defects were fixed within the documented contracts, not around them.
