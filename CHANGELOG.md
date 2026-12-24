@@ -1,8 +1,16 @@
+
 # Changelog
 
 All notable changes to QCIB are documented here.
 
 ## [0.1.1] — pilot preview
+
+### Added
+
+- Hidden tests and rubric criteria covering the four categories the pilot
+  previously left untested — software architecture, agentic autonomy, syntax
+  and language accuracy, and reasoning and planning. The pilot now covers all
+  ten scoring categories: 15 hidden test files, 39 tests.
 
 ### Fixed
 
